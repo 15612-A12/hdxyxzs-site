@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="邯郸学院新生 AI 答疑平台，集中查询报到、宿舍、费用、交通与院系信息。">
+  <title>邯院新知｜新生 AI 答疑平台</title>
+  <link rel="icon" type="image/jpeg" href="assets/platform-avatar.jpg">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="#home" aria-label="邯院新知首页">
+      <img class="brand-avatar" src="assets/platform-avatar.jpg" alt="">
+      <span><strong>邯院新知</strong><small>新生 AI 答疑平台</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="主导航">
+      <a href="#arrival">报到</a>
+      <a href="#life">生活</a>
+      <a href="#fees">费用</a>
+      <a href="#colleges">院系</a>
+      <a href="#contact">联系</a>
+    </nav>
+    <button class="icon-button menu-toggle" type="button" aria-label="打开导航" aria-expanded="false">
+      <i data-lucide="menu"></i>
+    </button>
+    <a class="header-cta" href="#ask"><i data-lucide="sparkles"></i>开始提问</a>
+  </header>
+
+  <div class="mobile-nav" aria-hidden="true">
+    <a href="#arrival">报到指南</a><a href="#life">校园生活</a><a href="#fees">费用参考</a>
+    <a href="#colleges">院系专业</a><a href="#contact">联系学校</a>
+  </div>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <img class="hero-image" src="assets/campus.jpg" alt="邯郸学院校园建筑与绿化景观">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-content reveal">
+        <p class="eyebrow"><span></span>2026 新生服务知识库</p>
+        <h1 id="hero-title">邯院新知</h1>
+        <p class="hero-lead">从录取通知书到第一次走进宿舍，把入学前最想问的事，一次说明白。</p>
+        <form class="hero-search" id="ask" role="search">
+          <label class="sr-only" for="question-input">输入你的问题</label>
+          <i data-lucide="search"></i>
+          <input id="question-input" type="search" autocomplete="off" placeholder="试试问：宿舍有空调吗？" maxlength="60">
+          <button type="submit" aria-label="提交问题"><i data-lucide="arrow-up"></i></button>
+        </form>
+        <div class="quick-questions" aria-label="热门问题">
+          <button type="button" data-question="新生报到要带什么？">报到材料</button>
+          <button type="button" data-question="宿舍条件怎么样？">宿舍条件</button>
+          <button type="button" data-question="快递怎么寄到学校？">快递地址</button>
+          <button type="button" data-question="从邯郸站怎么到学校？">到校路线</button>
+        </div>
+      </div>
+      <div class="hero-facts" aria-label="学校概况">
+        <div><strong>1905</strong><span>办学源头</span></div>
+        <div><strong>21</strong><span>二级教学单位</span></div>
+        <div><strong>48</strong><span>本科专业</span></div>
+        <div><strong>约 1.7 万</strong><span>在校学生</span></div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="信息提示">
+      <div><i data-lucide="shield-check"></i><span><strong>知识库整理</strong> 信息来自校方资料与新生问答</span></div>
+      <p>费用、时间及政策以学校最新官方通知为准</p>
+    </section>
+
+    <section class="section arrival" id="arrival">
+      <div class="section-heading reveal">
+        <p class="kicker">01 / 报到入学</p>
+        <h2>到校之前，<br>先把这几件事准备好</h2>
+        <p>报到、档案、交通和行李寄送，按顺序完成就不会手忙脚乱。</p>
+      </div>
+      <div class="timeline">
+        <article class="timeline-row reveal">
+          <span class="step">01</span>
+          <div><p class="timeline-label">出发前</p><h3>六项材料，放在随身包里</h3><p>录取通知书、准考证、居民身份证、密封新生档案、《学生特异体质与身心成长状况调查表》及一寸免冠证件照。</p></div>
+          <i data-lucide="folder-check"></i>
+        </article>
+        <article class="timeline-row reveal">
+          <span class="step">02</span>
+          <div><p class="timeline-label">抵达邯郸</p><h3>火车站与高铁站均有接站提示</h3><p>邯郸站、邯郸东站设新生接站点。自行乘车可参考 24、45、8、62 等公交线路，具体以当天交通安排为准。</p></div>
+          <i data-lucide="bus-front"></i>
+        </article>
+        <article class="timeline-row reveal">
+          <span class="step">03</span>
+          <div><p class="timeline-label">行李寄送</p><h3>先确认校区，再填写收件地址</h3><p>东校区：学院北路 530 号菜鸟驿站；西校区：光明南大街 199 号快递站。</p></div>
+          <i data-lucide="package-check"></i>
+        </article>
+      </div>
+    </section>
+
+    <section class="section life" id="life">
+      <div class="section-heading light reveal">
+        <p class="kicker">02 / 校园生活</p>
+        <h2>住得明白，<br>生活才有底气</h2>
+        <p>把宿舍、吃饭、门禁与日常设施拆成真正有用的信息。</p>
+      </div>
+      <div class="life-grid">
+        <article class="life-feature reveal">
+          <span class="feature-icon"><i data-lucide="bed-double"></i></span>
+          <p class="micro">宿舍配置</p>
+          <h3>4 人或 6 人间</h3>
+          <p>以 6 人间为主，部分宿舍为上床下桌；空调、楼层饮水机与一层洗衣房覆盖日常所需。</p>
+          <div class="measure"><span>床铺参考</span><strong>190 × 90 cm</strong></div>
+        </article>
+        <article class="life-card reveal"><i data-lucide="clock-3"></i><div><h3>23:00 门禁</h3><p>工作日不可在外留宿，周末离校或不归需按要求报备、请假。</p></div></article>
+        <article class="life-card reveal"><i data-lucide="utensils"></i><div><h3>两栋食堂</h3><p>每栋两层，午间建议避开 12 点高峰；校园一卡通支持刷脸使用。</p></div></article>
+        <article class="life-card reveal"><i data-lucide="bike"></i><div><h3>校内通勤</h3><p>东西校区约 2 公里，校内可使用共享单车；电动车禁止入校。</p></div></article>
+        <article class="life-warning reveal"><i data-lucide="triangle-alert"></i><div><h3>宿舍安全提醒</h3><p>禁止大功率电器、无 3C 认证插排、烟酒火机及管制刀具，宿舍不允许悬挂床帘。</p></div></article>
+      </div>
+    </section>
+
+    <section class="section fees" id="fees">
+      <div class="section-heading reveal">
+        <p class="kicker">03 / 费用参考</p>
+        <h2>每一笔开销，<br>提前心中有数</h2>
+        <p>以下为知识库参考口径，专业学费和住宿标准请以缴费通知为准。</p>
+      </div>
+      <div class="fee-layout">
+        <div class="fee-selector reveal" role="tablist" aria-label="专业类型">
+          <button class="active" type="button" role="tab" aria-selected="true" data-fee="4600">师范 / 文史</button>
+          <button type="button" role="tab" aria-selected="false" data-fee="5000">普通理工</button>
+          <button type="button" role="tab" aria-selected="false" data-fee="8000">艺术类</button>
+          <button type="button" role="tab" aria-selected="false" data-fee="18000">中外合作</button>
+        </div>
+        <div class="fee-total reveal">
+          <p>学费参考</p><div><strong id="fee-number">4,600</strong><span>元 / 生·年</span></div>
+          <small>不含教材、住宿与保险等其他费用</small>
+        </div>
+        <div class="fee-list reveal">
+          <div><span>住宿费</span><strong>约 800 元 / 年</strong></div>
+          <div><span>教材预定费</span><strong>600 元 / 年</strong></div>
+          <div><span>意外伤害险</span><strong>100 元 / 年</strong></div>
+          <div><span>校园一卡通工本费</span><strong>0 元</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section colleges" id="colleges">
+      <div class="section-heading reveal">
+        <p class="kicker">04 / 院系专业</p>
+        <h2>找到你的学院，<br>也找到未来的方向</h2>
+        <p>按校区快速浏览主要学院与专业分布。</p>
+      </div>
+      <div class="campus-tabs reveal" role="tablist" aria-label="校区筛选">
+        <button class="active" type="button" role="tab" aria-selected="true" data-campus="east">东校区</button>
+        <button type="button" role="tab" aria-selected="false" data-campus="west">西校区</button>
+      </div>
+      <div class="college-list" id="college-list" aria-live="polite"></div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="section-heading reveal">
+        <p class="kicker">05 / 高频问答</p>
+        <h2>你可能还想问</h2>
+      </div>
+      <div class="faq-list reveal">
+        <details><summary>宿舍可以使用 Wi-Fi 吗？<i data-lucide="plus"></i></summary><p>宿舍不提供免费 Wi-Fi，可通过校园卡办理校园网络账号。具体资费和办理方式以入校通知为准。</p></details>
+        <details><summary>新生可以转专业吗？<i data-lucide="plus"></i></summary><p>学校允许符合条件的学生申请转专业，但各学院要求不同，综评录取考生不可转专业。请以当年教务部门政策为准。</p></details>
+        <details><summary>校园卡能在哪里使用？<i data-lucide="plus"></i></summary><p>食堂支持校园一卡通及刷脸消费；饭卡可关联微信或银行卡。宿舍饮水通常单独扫码充值。</p></details>
+        <details><summary>学校周边生活方便吗？<i data-lucide="plus"></i></summary><p>校内有超市、打印、理发、咖啡及奶茶等配套；悦然广场、万达广场等商圈可通过公交抵达。</p></details>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-inner reveal">
+        <p class="kicker">仍然没有找到答案？</p>
+        <h2>让问题回到<br>最可靠的渠道</h2>
+        <div class="contact-actions">
+          <a href="tel:03106260228"><i data-lucide="phone"></i><span>招生咨询<strong>0310-6260228</strong></span></a>
+          <a href="https://www.hdc.edu.cn/" target="_blank" rel="noreferrer"><i data-lucide="external-link"></i><span>访问<strong>学校官网</strong></span></a>
+        </div>
+        <p class="contact-note">个人录取、分班、成绩、疾病请假及政策变动等问题，请联系招生办、辅导员或对应二级学院。</p>
+      </div>
+    </section>
+
+    <section class="wechat-wall" id="wechat-wall" aria-labelledby="wechat-title">
+      <div class="wechat-inner">
+        <div class="wechat-copy reveal">
+          <p class="kicker">06 / 校园墙微信</p>
+          <h2 id="wechat-title">校园里的大小事，<br>随时都能聊</h2>
+          <p>添加“邯郸学院小助手”，获取校园墙动态与日常答疑。</p>
+          <div class="wechat-hint"><i data-lucide="scan-line"></i><span>打开微信扫一扫</span></div>
+        </div>
+        <div class="qr-wrap reveal">
+          <img src="assets/campus-wall-wechat.png" alt="邯郸学院小助手微信二维码，使用微信扫码添加">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-brand"><img class="brand-avatar" src="assets/platform-avatar.jpg" alt=""><div><strong>邯院新知</strong><p>面向新生的一站式 AI 答疑入口</p></div></div>
+    <p>内容整理自《邯郸学院 AI 答疑知识库》，校园图片来源于邯郸学院官网。<br>信息仅供参考，请以学校最新官方通知为准。</p>
+    <a href="#top" aria-label="回到顶部"><i data-lucide="arrow-up"></i></a>
+  </footer>
+
+  <div class="answer-panel" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="answer-title">
+    <div class="answer-backdrop"></div>
+    <div class="answer-sheet">
+      <button class="icon-button answer-close" type="button" aria-label="关闭回答"><i data-lucide="x"></i></button>
+      <div class="ai-badge"><img src="assets/platform-avatar.jpg" alt="邯院观察平台头像"></div>
+      <p class="micro">AI 知识库回答</p>
+      <h2 id="answer-title">正在查找...</h2>
+      <div class="answer-text"></div>
+      <p class="answer-source"><i data-lucide="info"></i>知识库参考答案，政策类信息请以学校通知为准</p>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
