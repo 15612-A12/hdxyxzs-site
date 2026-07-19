@@ -188,11 +188,20 @@ footer > a { width: 42px; height: 42px; display: grid; place-items: center; bord
 .answer-text ul, .answer-text ol { margin: 0; padding-left: 1.35em; }
 .answer-text li { margin: 5px 0; padding-left: 4px; }
 .answer-text li::marker { color: var(--red); }
+.answer-text.is-typing::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 4px; background: var(--red); vertical-align: -.12em; animation: typing-cursor .7s steps(1, end) infinite; }
+@keyframes typing-cursor { 50% { opacity: 0; } }
 .answer-media { width: min(100%, 410px); height: auto; display: block; margin: 22px auto 0; object-fit: contain; background: var(--white); }
+.answer-media.typing-pending { opacity: 0; transform: translateY(6px); }
+.answer-media:not(.typing-pending) { transition: opacity .24s ease, transform .24s ease; }
 .answer-source { margin-top: 34px; padding-top: 20px; display: flex; gap: 10px; border-top: 1px solid var(--line); color: #797a75; font-size: 11px; line-height: 1.6; }
 .answer-source svg { flex: 0 0 16px; width: 16px; }
 
 .reveal { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .answer-text.is-typing::after { display: none; }
+  .answer-media { transition: none; }
+}
 
 @media (max-width: 900px) {
   :root { --content: min(100% - 36px, 720px); }

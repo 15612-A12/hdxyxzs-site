@@ -443,6 +443,64 @@ const mobileNav = document.querySelector(".mobile-nav");
 const answerPanel = document.querySelector(".answer-panel");
 const answerTitle = document.querySelector("#answer-title");
 const answerText = document.querySelector(".answer-text");
+let typingSequence = 0;
+let typingTimer;
+
+function stopTyping() {
+  typingSequence += 1;
+  window.clearTimeout(typingTimer);
+  answerText.classList.remove("is-typing");
+}
+
+function typeAnswer(html) {
+  stopTyping();
+  answerText.innerHTML = html;
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const sequence = typingSequence;
+  const textNodes = [];
+  const walker = document.createTreeWalker(answerText, NodeFilter.SHOW_TEXT);
+  let node;
+
+  while ((node = walker.nextNode())) {
+    if (!node.nodeValue.trim()) continue;
+    textNodes.push({ node, characters: [...node.nodeValue] });
+    node.nodeValue = "";
+  }
+
+  const media = [...answerText.querySelectorAll(".answer-media")];
+  media.forEach(item => item.classList.add("typing-pending"));
+  answerText.classList.add("is-typing");
+
+  let nodeIndex = 0;
+  let characterIndex = 0;
+
+  function typeNextCharacter() {
+    if (sequence !== typingSequence) return;
+
+    if (nodeIndex >= textNodes.length) {
+      answerText.classList.remove("is-typing");
+      media.forEach(item => item.classList.remove("typing-pending"));
+      return;
+    }
+
+    const current = textNodes[nodeIndex];
+    const character = current.characters[characterIndex];
+    current.node.nodeValue += character;
+    characterIndex += 1;
+
+    if (characterIndex >= current.characters.length) {
+      nodeIndex += 1;
+      characterIndex = 0;
+    }
+
+    const delay = /[。！？；：\n]/.test(character) ? 85 : /[，、]/.test(character) ? 45 : 18;
+    typingTimer = window.setTimeout(typeNextCharacter, delay);
+  }
+
+  typeNextCharacter();
+}
 
 function renderColleges(campus) {
   const list = document.querySelector("#college-list");
@@ -467,7 +525,8 @@ function openAnswer(question) {
     text: "知识库里暂时没有匹配到准确答案。你可以换个更具体的问法，或联系招生办、辅导员和对应二级学院确认。"
   };
   answerTitle.textContent = result.title;
-  answerText.innerHTML = result.text.trim().startsWith("<") ? result.text : `<p>${result.text}</p>`;
+  const answerHtml = result.text.trim().startsWith("<") ? result.text : `<p>${result.text}</p>`;
+  typeAnswer(answerHtml);
   answerPanel.classList.add("open");
   answerPanel.setAttribute("aria-hidden", "false");
   document.body.classList.add("modal-open");
@@ -475,6 +534,7 @@ function openAnswer(question) {
 }
 
 function closeAnswer() {
+  stopTyping();
   answerPanel.classList.remove("open");
   answerPanel.setAttribute("aria-hidden", "true");
   document.body.classList.remove("modal-open");
