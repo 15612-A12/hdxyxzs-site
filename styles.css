@@ -202,6 +202,8 @@ footer > a { width: 42px; height: 42px; display: grid; place-items: center; bord
 .answer-text ul, .answer-text ol { margin: 0; padding-left: 1.35em; }
 .answer-text li { margin: 5px 0; padding-left: 4px; }
 .answer-text li::marker { color: var(--red); }
+.answer-text .club-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 22px; font-size: 13px; line-height: 1.7; }
+.answer-text .club-list li { min-width: 0; margin: 2px 0; break-inside: avoid; }
 .answer-text.is-typing::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 4px; background: var(--red); vertical-align: -.12em; animation: typing-cursor .7s steps(1, end) infinite; }
 @keyframes typing-cursor { 50% { opacity: 0; } }
 .answer-media { width: min(100%, 410px); height: auto; display: block; margin: 22px auto 0; object-fit: contain; background: var(--white); }
@@ -306,6 +308,7 @@ footer > a { width: 42px; height: 42px; display: grid; place-items: center; bord
   footer { align-items: flex-start; flex-wrap: wrap; }
   footer > p { order: 3; width: 100%; }
   .answer-sheet { padding: 70px 26px 40px; }
+  .answer-text .club-list { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {
