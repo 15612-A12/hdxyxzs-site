@@ -40,6 +40,20 @@ svg { width: 20px; height: 20px; stroke-width: 1.8; }
 .menu-toggle { display: none; }
 .mobile-nav { display: none; }
 
+.ownership-notice { padding: 118px 0 38px; color: var(--white); background: var(--ink); border-bottom: 4px solid var(--red); }
+.ownership-notice-inner { width: var(--content); margin: 0 auto; display: grid; grid-template-columns: minmax(240px, .8fr) minmax(0, 1.7fr); gap: 64px; align-items: start; }
+.notice-label { margin: 0 0 14px; display: flex; align-items: center; gap: 9px; color: var(--yellow); font-size: 12px; font-weight: 700; }
+.notice-label svg { width: 17px; height: 17px; }
+.notice-heading h2 { margin: 0; font-family: SimSun, "Songti SC", serif; font-size: 30px; line-height: 1.3; }
+.notice-content > p:first-child { margin: 0; color: #d8d9d5; font-size: 14px; line-height: 1.9; }
+.notice-warning { margin: 18px 0 20px; padding: 12px 16px; display: flex; align-items: center; gap: 10px; color: var(--white); background: var(--red); font-size: 14px; line-height: 1.6; }
+.notice-warning svg { width: 19px; height: 19px; flex: 0 0 19px; }
+.official-accounts { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid rgba(255,255,255,.2); }
+.official-accounts div { padding: 14px 18px 0 0; }
+.official-accounts div + div { padding-left: 22px; border-left: 1px solid rgba(255,255,255,.2); }
+.official-accounts dt { color: #92958f; font-size: 11px; }
+.official-accounts dd { margin: 5px 0 0; color: var(--white); font-size: 16px; font-weight: 700; }
+
 .hero { min-height: 820px; height: 100svh; max-height: 980px; position: relative; color: var(--white); overflow: hidden; background: #3b1b1d; }
 .hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; transform: scale(1.035); animation: settle 1.4s ease-out forwards; }
 @keyframes settle { to { transform: scale(1); } }
@@ -208,6 +222,9 @@ footer > a { width: 42px; height: 42px; display: grid; place-items: center; bord
   .site-header { height: 66px; padding: 0 18px; }
   .desktop-nav, .header-cta { display: none; }
   .menu-toggle { display: inline-grid; }
+  .ownership-notice { padding: 94px 0 32px; }
+  .ownership-notice-inner { grid-template-columns: 1fr; gap: 22px; }
+  .notice-heading h2 { font-size: 26px; }
   .mobile-nav { position: fixed; z-index: 45; inset: 66px 0 auto 0; padding: 18px; display: grid; gap: 1px; background: var(--paper); opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-12px); transition: opacity .2s, visibility .2s, transform .2s; box-shadow: 0 18px 30px rgba(0,0,0,.15); }
   .mobile-nav.open { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0); }
   .mobile-nav a { padding: 16px; background: #e9e6df; font-weight: 700; }
@@ -243,6 +260,12 @@ footer > a { width: 42px; height: 42px; display: grid; place-items: center; bord
 @media (max-width: 600px) {
   :root { --content: calc(100vw - 32px); }
   .brand small { display: none; }
+  .ownership-notice { padding-top: 88px; }
+  .notice-content > p:first-child { font-size: 13px; line-height: 1.8; }
+  .notice-warning { align-items: flex-start; margin-top: 16px; padding: 11px 13px; font-size: 13px; }
+  .official-accounts { grid-template-columns: 1fr; }
+  .official-accounts div { padding: 12px 0; }
+  .official-accounts div + div { padding-left: 0; border-left: 0; border-top: 1px solid rgba(255,255,255,.14); }
   .hero { min-height: 760px; max-height: 900px; }
   .hero-image { object-position: 57% center; }
   .hero-shade::after { background: rgba(15,12,12,.5); }
